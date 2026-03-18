@@ -1,0 +1,496 @@
+{#{% include 'adminheader.html' %}#}
+{#<br><br><br><br>#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Registration Form</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4">Add Services</h2>#}
+{#    <form action="/myapp/addservice_post/" method="post">#}
+{#      <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Service Name</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="name" name="service_name" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="dob" class="col-sm-4 ">Description</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="place" name="description" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="phone" class="col-sm-4 ">price</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="number"  class="form-control" id="phone" name="price" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Add</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+{#{% include 'adminfooter.html' %}#}
+
+{% include 'adminheader.html' %}
+<br><br><br><br>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Services - Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      padding: 40px;
+      animation: fadeInUp 0.6s ease-out;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      color: #1a2639;
+      font-weight: 700;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #00b4db;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 i {
+      color: #0083b0;
+      font-size: 32px;
+    }
+
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #00b4db, #0083b0);
+      border-radius: 3px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #2c3e50;
+      padding-top: 8px;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+
+    .form-label i {
+      margin-right: 8px;
+      color: #0083b0;
+      width: 20px;
+    }
+
+    .input-group-custom {
+      position: relative;
+      width: 100%;
+    }
+
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-control:focus {
+      border-color: #00b4db;
+      box-shadow: 0 0 0 0.2rem rgba(0,180,219,0.25);
+      outline: none;
+    }
+
+    .form-control:hover {
+      border-color: #b0c4de;
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+      border: none;
+      border-radius: 12px;
+      padding: 14px 30px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      width: 100%;
+      color: white;
+      text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(0,180,219,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,180,219,0.4);
+      background: linear-gradient(135deg, #0083b0 0%, #00b4db 100%);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary i {
+      margin-right: 8px;
+      font-size: 18px;
+    }
+
+    .price-input-wrapper {
+      position: relative;
+    }
+
+    .price-input-wrapper:before {
+      content: '₹';
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      font-weight: 600;
+      color: #0083b0;
+      z-index: 1;
+    }
+
+    .price-input-wrapper input {
+      padding-left: 35px;
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #0083b0;
+      font-size: 18px;
+      z-index: 1;
+    }
+
+    .input-icon .form-control {
+      padding-left: 45px;
+    }
+
+    .form-text {
+      color: #6c757d;
+      font-size: 12px;
+      margin-top: 5px;
+      margin-left: 5px;
+    }
+
+    .form-text i {
+      font-size: 12px;
+      margin-right: 4px;
+      color: #00b4db;
+    }
+
+    .row {
+      margin-bottom: 25px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px auto;
+      }
+
+      .form-card {
+        padding: 25px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .form-label {
+        padding-bottom: 8px;
+      }
+
+      .btn-primary {
+        padding: 12px 20px;
+        font-size: 14px;
+      }
+    }
+
+    /* Custom animation for form fields */
+    .form-control {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Success message styling */
+    .alert-success {
+      background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+      color: #1a531b;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 20px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert-success i {
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <h2>
+        <i class="bi bi-gear-wide-connected"></i>
+        Add New Service
+      </h2>
+
+      <!-- Message display if exists -->
+      {% if message %}
+      <div class="alert-success">
+        <i class="bi bi-check-circle-fill"></i>
+        <span>{{ message }}</span>
+      </div>
+      {% endif %}
+
+      <form action="/myapp/addservice_post/" method="post" onsubmit="return validateForm()">
+        {% csrf_token %}
+
+        <div class="row">
+          <label for="service_name" class="col-sm-4 col-form-label form-label">
+            <i class="bi bi-tag-fill"></i>
+            Service Name
+          </label>
+          <div class="col-sm-8">
+            <div class="input-icon">
+              <i class="bi bi-tag"></i>
+              <input type="text" class="form-control" id="service_name" name="service_name"
+                     placeholder="e.g., Oil Change, Car Wash" required
+                     pattern="[A-Za-z0-9\s\-]+"
+                     title="Service name can contain letters, numbers, spaces and hyphens">
+            </div>
+            <div class="form-text">
+              <i class="bi bi-info-circle"></i>
+              Enter a unique and descriptive service name
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="description" class="col-sm-4 col-form-label form-label">
+            <i class="bi bi-file-text-fill"></i>
+            Description
+          </label>
+          <div class="col-sm-8">
+            <div class="input-icon">
+              <i class="bi bi-file-text" style="top: 25px; transform: none;"></i>
+              <textarea class="form-control" id="description" name="description"
+                        placeholder="Describe the service in detail..."
+                        required rows="4"></textarea>
+            </div>
+            <div class="form-text">
+              <i class="bi bi-info-circle"></i>
+              Provide a clear description of what this service includes
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="price" class="col-sm-4 col-form-label form-label">
+            <i class="bi bi-currency-rupee"></i>
+            Price
+          </label>
+          <div class="col-sm-8">
+            <div class="price-input-wrapper">
+              <input type="number" class="form-control" id="price" name="price"
+                     placeholder="0.00" required min="0" step="0.01"
+                     oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
+            </div>
+            <div class="form-text">
+              <i class="bi bi-info-circle"></i>
+              Enter the service price in rupees (minimum 0)
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="offset-sm-4 col-sm-8">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-plus-circle"></i>
+              Add Service
+            </button>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <small class="text-muted">
+            <i class="bi bi-shield-check me-1"></i>
+            All services will be reviewed before publishing
+          </small>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function validateForm() {
+      // Get form values
+      let serviceName = document.getElementById('service_name').value.trim();
+      let description = document.getElementById('description').value.trim();
+      let price = document.getElementById('price').value;
+
+      // Service name validation
+      if (serviceName.length < 3) {
+        alert('Service name must be at least 3 characters long');
+        return false;
+      }
+
+      // Service name pattern validation
+      let nameRegex = /^[A-Za-z0-9\s\-]+$/;
+      if (!nameRegex.test(serviceName)) {
+        alert('Service name can only contain letters, numbers, spaces, and hyphens');
+        return false;
+      }
+
+      // Description validation
+      if (description.length < 10) {
+        alert('Please provide a more detailed description (minimum 10 characters)');
+        return false;
+      }
+
+      // Price validation
+      if (price === '' || price < 0) {
+        alert('Please enter a valid price');
+        return false;
+      }
+
+      if (parseFloat(price) > 999999.99) {
+        alert('Price cannot exceed ₹999,999.99');
+        return false;
+      }
+
+      return true;
+    }
+
+    // Auto-capitalize first letter of service name
+    document.getElementById('service_name').addEventListener('input', function(e) {
+      let words = this.value.split(' ');
+      for (let i = 0; i < words.length; i++) {
+        if (words[i].length > 0) {
+          words[i] = words[i].charAt(0).toUpperCase() + words[i].slice(1);
+        }
+      }
+      this.value = words.join(' ');
+    });
+
+    // Restrict price input to valid numbers
+    document.getElementById('price').addEventListener('keypress', function(e) {
+      let char = String.fromCharCode(e.keyCode);
+      if (!/[\d.]/.test(char) && e.keyCode !== 8 && e.keyCode !== 46) {
+        e.preventDefault();
+      }
+
+      // Prevent multiple decimal points
+      if (char === '.' && this.value.includes('.')) {
+        e.preventDefault();
+      }
+    });
+
+    // Character counter for description
+    document.getElementById('description').addEventListener('input', function(e) {
+      let remaining = 500 - this.value.length;
+      let formText = this.closest('.col-sm-8').querySelector('.form-text');
+      if (remaining < 50) {
+        formText.innerHTML = `<i class="bi bi-exclamation-triangle"></i> ${remaining} characters remaining`;
+        formText.style.color = remaining < 0 ? '#dc3545' : '#856404';
+      } else {
+        formText.innerHTML = `<i class="bi bi-info-circle"></i> Minimum 10 characters required`;
+        formText.style.color = '#6c757d';
+      }
+    });
+  </script>
+</body>
+</html>
+{% include 'adminfooter.html' %}

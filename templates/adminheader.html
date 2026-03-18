@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Courier Management System - Admin</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="/static/assets/img/favicon.png" rel="icon">
+  <link href="/static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="/static/assets/css/main.css" rel="stylesheet">
+
+  <!-- Custom Navbar Styling -->
+  <style>
+    /* Black Navbar Styling */
+    .header {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+      transition: all 0.3s ease;
+      padding: 8px 0;
+    }
+
+    .header .logo h1 {
+      color: #FFD700;
+      font-weight: 700;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .header .logo h1:hover {
+      color: #FFF;
+      transform: scale(1.02);
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    /* Navmenu Styling */
+    .navmenu ul {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      list-style: none;
+      align-items: center;
+    }
+
+    .navmenu ul li {
+      position: relative;
+      margin: 0 3px;
+    }
+
+    .navmenu ul li a {
+      color: #FFFFFF;
+      font-weight: 500;
+      font-size: 13px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .navmenu ul li a i {
+      margin-left: 4px;
+      font-size: 11px;
+      transition: all 0.3s ease;
+    }
+
+    .navmenu ul li a:hover {
+      background: rgba(255, 215, 0, 0.15);
+      color: #FFD700;
+      transform: translateY(-1px);
+    }
+
+    .navmenu ul li a.active {
+      background: rgba(255, 215, 0, 0.2);
+      color: #FFD700;
+      font-weight: 600;
+      border-bottom: 2px solid #FFD700;
+    }
+
+    /* Dropdown Styling */
+    .navmenu .dropdown ul {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #1a1a1a;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      min-width: 180px;
+      padding: 5px 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      transform: translateY(15px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      z-index: 1000;
+    }
+
+    .navmenu .dropdown:hover > ul {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(5px);
+    }
+
+    .navmenu .dropdown ul li {
+      margin: 0;
+      padding: 0;
+    }
+
+    .navmenu .dropdown ul li a {
+      padding: 8px 15px;
+      color: #CCCCCC;
+      border-radius: 0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+      white-space: nowrap;
+    }
+
+    .navmenu .dropdown ul li:last-child a {
+      border-bottom: none;
+    }
+
+    .navmenu .dropdown ul li a:hover {
+      background: rgba(255, 215, 0, 0.1);
+      color: #FFD700;
+      padding-left: 20px;
+      transform: none;
+    }
+
+    /* Right-aligned dropdown */
+    .navmenu .dropdown:nth-child(3) ul {
+      left: auto;
+      right: 0;
+    }
+
+    /* Special styling for Change Password and Logout */
+    .navmenu ul li:last-child a,
+    .navmenu ul li:nth-last-child(2) a {
+      font-weight: 600;
+    }
+
+    .navmenu ul li:last-child a {
+      background: rgba(255, 215, 0, 0.1);
+      border-left: 2px solid #FFD700;
+    }
+
+    .navmenu ul li:last-child a:hover {
+      background: rgba(255, 215, 0, 0.3);
+    }
+
+    /* CTA Button Styling */
+    .cta-btn {
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      color: #000000 !important;
+      font-weight: 700;
+      padding: 8px 18px !important;
+      border-radius: 30px;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+      border: none;
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+
+    .cta-btn:hover {
+      background: linear-gradient(135deg, #FFA500, #FFD700);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(255, 215, 0, 0.4);
+      color: #000000 !important;
+    }
+
+    /* Mobile Navigation Toggle */
+    .mobile-nav-toggle {
+      color: #FFD700;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-nav-toggle:hover {
+      transform: scale(1.1);
+      color: #FFFFFF;
+    }
+
+    /* Menu item separator - removed for compact design */
+    .navmenu ul li:not(:last-child):after {
+      display: none;
+    }
+
+    /* Hover underline effect - smaller */
+    .navmenu ul li a::before {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: #FFD700;
+      transition: width 0.2s ease;
+    }
+
+    .navmenu ul li a:hover::before {
+      width: 20px;
+    }
+
+    .navmenu ul li a.active::before {
+      width: 20px;
+    }
+
+    /* Dropdown indicator */
+    .navmenu .dropdown > a::after {
+      content: '▾';
+      margin-left: 4px;
+      font-size: 14px;
+      transition: transform 0.3s ease;
+    }
+
+    .navmenu .dropdown:hover > a::after {
+      transform: rotate(180deg);
+    }
+
+    /* Container padding adjustment */
+    .container-fluid {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    /* Mobile Navigation Menu */
+    @media (max-width: 1199px) {
+      .navmenu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: #0a0a0a;
+        padding: 70px 15px 20px;
+        transition: 0.3s;
+        z-index: 9996;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+        border-left: 1px solid rgba(255, 215, 0, 0.2);
+        overflow-y: auto;
+      }
+
+      .navmenu.navmenu-active {
+        right: 0;
+      }
+
+      .navmenu ul {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .navmenu ul li {
+        width: 100%;
+        margin: 2px 0;
+      }
+
+      .navmenu ul li a {
+        padding: 12px 15px;
+        font-size: 14px;
+        border-radius: 6px;
+        width: 100%;
+      }
+
+      .navmenu .dropdown ul {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: #1a1a1a;
+        margin: 5px 0 5px 15px;
+        border-left: 2px solid #FFD700;
+        width: calc(100% - 15px);
+        box-shadow: none;
+      }
+
+      .mobile-nav-toggle {
+        display: block;
+      }
+
+      .cta-btn {
+        margin-left: auto;
+        margin-right: 10px;
+      }
+    }
+
+    /* Navbar scroll effect */
+    .header-scrolled {
+      background: linear-gradient(135deg, #000000, #0a0a0a);
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.1);
+      padding: 5px 0;
+    }
+
+    /* Animation for dropdown */
+    @keyframes dropdownFade {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(5px);
+      }
+    }
+
+    .navmenu .dropdown:hover ul {
+      animation: dropdownFade 0.2s ease forwards;
+    }
+
+    /* Compact spacing for main menu items */
+    .navmenu ul li a i.bi {
+      font-size: 14px;
+      margin-right: 3px;
+    }
+
+    /* Special styling for Booking dropdown to prevent overflow */
+    .navmenu .dropdown:nth-child(3) ul {
+      min-width: 160px;
+    }
+
+    /* Ensure all dropdown items are visible */
+    .navmenu .dropdown ul li a {
+      font-size: 12px;
+    }
+
+    /* Make header more compact on desktop */
+    @media (min-width: 1200px) {
+      .header .container-fluid {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .navmenu ul li a {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .header .logo h1 {
+        font-size: 20px;
+      }
+    }
+
+    /* Very large screens */
+    @media (min-width: 1600px) {
+      .navmenu ul li a {
+        font-size: 13px;
+        padding: 7px 12px;
+      }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="/myapp/adminhome/" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename">📦 Courier Mgmt</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/myapp/adminhome/"><i class="bi bi-house-door"></i> Home</a></li>
+
+          <li class="dropdown">
+            <a href="#"><i class="bi bi-gear"></i> Service <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="/myapp/addservice_get/"><i class="bi bi-plus-circle"></i> Add</a></li>
+              <li><a href="/myapp/viewservice/"><i class="bi bi-eye"></i> View</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="#"><i class="bi bi-truck"></i> Agent <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="/myapp/adddeliveryagent_get/"><i class="bi bi-person-plus"></i> Add</a></li>
+              <li><a href="/myapp/viewdeliveryagent/"><i class="bi bi-people"></i> View</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="#"><i class="bi bi-calendar-check"></i> Booking <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="/myapp/viewbooking/"><i class="bi bi-eye"></i> All</a></li>
+              <li><a href="/myapp/viewaacceptbooking/"><i class="bi bi-check-circle"></i> Accepted</a></li>
+              <li><a href="/myapp/viewrejectbooking/"><i class="bi bi-x-circle"></i> Rejected</a></li>
+            </ul>
+          </li>
+
+          <li><a href="/myapp/viewcomplaint/"><i class="bi bi-chat"></i> Complaint</a></li>
+
+          <li><a href="/myapp/viewreview/"><i class="bi bi-star"></i> Review</a></li>
+
+          <li><a href="/myapp/changepassword_get/"><i class="bi bi-key"></i> Password</a></li>
+
+          <li><a href="/myapp/logout/"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="cta-btn" href="/myapp/logout/">Logout</a>
+
+    </div>
+  </header>
+
+  <script>
+    // Mobile navigation toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+      const navmenu = document.querySelector('.navmenu');
+
+      if (mobileNavToggle) {
+        mobileNavToggle.addEventListener('click', function() {
+          navmenu.classList.toggle('navmenu-active');
+          this.classList.toggle('bi-list');
+          this.classList.toggle('bi-x');
+        });
+      }
+
+      // Navbar scroll effect
+      window.addEventListener('scroll', function() {
+        const header = document.querySelector('.header');
+        if (window.scrollY > 50) {
+          header.classList.add('header-scrolled');
+        } else {
+          header.classList.remove('header-scrolled');
+        }
+      });
+
+      // Close mobile menu when clicking a link
+      const navLinks = document.querySelectorAll('.navmenu a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          if (window.innerWidth <= 1199) {
+            navmenu.classList.remove('navmenu-active');
+            const toggle = document.querySelector('.mobile-nav-toggle');
+            toggle.classList.remove('bi-x');
+            toggle.classList.add('bi-list');
+          }
+        });
+      });
+
+      // Add active class to current page link
+      const currentPath = window.location.pathname;
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPath) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+  <!-- Add spacing for fixed header -->
+  <div style="height: 70px;"></div>

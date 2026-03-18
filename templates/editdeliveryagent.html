@@ -1,0 +1,769 @@
+{#{% include 'adminheader.html' %}#}
+{#<br><br><br><br>#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Registration Form</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4">Add Delivery agent</h2>#}
+{#    <form action="/myapp/editdeliveryagent_post/" method="post">#}
+{#        <input type="hidden" value="{{ data.id }}" name="id">#}
+{#        {{ message }}#}
+{#      <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Name</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="name" name="name" value="{{ data.name }}" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="phone" class="col-sm-4 ">Phone Number</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="tel" pattern="[0-9]{10}" class="form-control" id="phone" name="phone" value="{{ data.phone }}" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#           <div class="row mb-3">#}
+{#        <label for="dob" class="col-sm-4 ">Vehicle Number</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="place" name="vehicle_number" value="{{ data.vehicle_number }}" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Add</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+{#{% include 'adminfooter.html' %}#}
+
+{% include 'adminheader.html' %}
+<br><br><br><br>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Delivery Agent - Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      box-shadow: 0 30px 60px rgba(255, 154, 158, 0.3);
+      padding: 40px;
+      animation: fadeInScale 0.6s ease-out;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    h2 {
+      color: #2d3436;
+      font-weight: 700;
+      margin-bottom: 35px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #ff9a9e;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+      background: linear-gradient(135deg, #ff6b6b, #ff9a9e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h2 i {
+      background: linear-gradient(135deg, #ff6b6b, #ff9a9e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 36px;
+    }
+
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b6b, #ff9a9e);
+      border-radius: 3px;
+    }
+
+    .agent-info-card {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe9e9 100%);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 30px;
+      border-left: 5px solid #ff6b6b;
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .agent-info-title {
+      font-size: 16px;
+      color: #ff6b6b;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .agent-info-title i {
+      font-size: 20px;
+    }
+
+    .agent-id-badge {
+      background: white;
+      padding: 8px 15px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #ff6b6b;
+      border: 1px solid #ff9a9e;
+      margin-bottom: 10px;
+    }
+
+    .agent-id-badge i {
+      font-size: 16px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #2d3436;
+      padding-top: 8px;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-label i {
+      color: #ff6b6b;
+      font-size: 18px;
+    }
+
+    .input-group-custom {
+      position: relative;
+      width: 100%;
+    }
+
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 15px;
+      padding: 14px 18px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: white;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-control:focus {
+      border-color: #ff6b6b;
+      box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.1);
+      outline: none;
+    }
+
+    .form-control:hover {
+      border-color: #ff9a9e;
+    }
+
+    .form-control[readonly] {
+      background-color: #f8f9fa;
+      cursor: not-allowed;
+    }
+
+    .input-icon-wrapper {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ff6b6b;
+      font-size: 18px;
+      z-index: 2;
+    }
+
+    .input-icon-wrapper .form-control {
+      padding-left: 45px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff9a9e 100%);
+      border: none;
+      border-radius: 15px;
+      padding: 16px 30px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      width: 100%;
+      color: white;
+      text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+      z-index: -1;
+    }
+
+    .btn-primary:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary i {
+      font-size: 20px;
+    }
+
+    .form-text {
+      color: #718096;
+      font-size: 12px;
+      margin-top: 5px;
+      margin-left: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .form-text i {
+      color: #ff6b6b;
+      font-size: 12px;
+    }
+
+    /* Alert message styling */
+    .alert-message {
+      background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+      color: #856404;
+      border-left: 4px solid #ffc107;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideInRight 0.5s ease-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .alert-message i {
+      font-size: 24px;
+    }
+
+    .alert-message.success {
+      background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+      color: #155724;
+      border-left-color: #28a745;
+    }
+
+    .alert-message.error {
+      background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+      color: #721c24;
+      border-left-color: #dc3545;
+    }
+
+    /* Action buttons */
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 15px rgba(127, 140, 141, 0.3);
+    }
+
+    .btn-secondary i {
+      font-size: 18px;
+    }
+
+    /* Field validation indicators */
+    .field-valid {
+      border-color: #28a745 !important;
+    }
+
+    .field-invalid {
+      border-color: #dc3545 !important;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px auto;
+      }
+
+      .form-card {
+        padding: 25px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      h2 i {
+        font-size: 28px;
+      }
+
+      .form-label {
+        padding-bottom: 5px;
+      }
+
+      .btn-primary {
+        padding: 14px 20px;
+        font-size: 14px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+    }
+
+    /* Pulse animation for edit indicator */
+    .edit-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 107, 107, 0.1);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #ff6b6b;
+      margin-left: 15px;
+    }
+
+    .edit-indicator i {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.2);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <h2>
+        <i class="bi bi-pencil-square"></i>
+        Edit Delivery Agent
+        <span class="edit-indicator">
+          <i class="bi bi-pencil-fill"></i>
+          Editing Mode
+        </span>
+      </h2>
+
+      <!-- Agent Information Summary -->
+      <div class="agent-info-card">
+        <div class="agent-info-title">
+          <i class="bi bi-person-badge"></i>
+          Agent Information
+        </div>
+        <div class="agent-id-badge">
+          <i class="bi bi-fingerprint"></i>
+          Agent ID: #{{ data.id }}
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <small class="text-muted">Current Status</small>
+            <div class="mt-1">
+              <span class="badge bg-success">
+                <i class="bi bi-check-circle"></i> Active
+              </span>
+            </div>
+          </div>
+          <div class="col-6">
+            <small class="text-muted">Joined Date</small>
+            <div class="mt-1">
+              <i class="bi bi-calendar3 text-danger"></i> {{ data.joined_date|default:"N/A" }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message Display -->
+      {% if message %}
+      <div class="alert-message {% if 'success' in message.tags %}success{% elif 'error' in message.tags %}error{% endif %}">
+        <i class="bi {% if 'success' in message.tags %}bi-check-circle-fill{% elif 'error' in message.tags %}bi-exclamation-triangle-fill{% else %}bi-info-circle-fill{% endif %}"></i>
+        <span>{{ message }}</span>
+      </div>
+      {% endif %}
+
+      <form action="/myapp/editdeliveryagent_post/" method="post" onsubmit="return validateEditForm()">
+        {% csrf_token %}
+        <input type="hidden" value="{{ data.id }}" name="id">
+
+        <div class="row mb-3">
+          <label for="name" class="col-sm-4 col-form-label form-label">
+            <i class="bi bi-person-fill"></i>
+            Full Name
+          </label>
+          <div class="col-sm-8">
+            <div class="input-icon-wrapper">
+              <i class="bi bi-person input-icon"></i>
+              <input type="text" class="form-control" id="name" name="name"
+                     value="{{ data.name }}" required
+                     pattern="[A-Za-z\s]+"
+                     title="Name should contain only letters and spaces"
+                     placeholder="Enter full name">
+            </div>
+            <div class="form-text">
+              <i class="bi bi-info-circle"></i>
+              Current: <strong>{{ data.name }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label for="phone" class="col-sm-4 col-form-label form-label">
+            <i class="bi bi-phone-fill"></i>
+            Phone Number
+          </label>
+          <div class="col-sm-8">
+            <div class="input-icon-wrapper">
+              <i class="bi bi-phone input-icon"></i>
+              <input type="tel" pattern="[0-9]{10}" class="form-control" id="phone"
+                     name="phone" value="{{ data.phone }}" required
+                     maxlength="10" minlength="10"
+                     oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                     placeholder="Enter 10-digit number">
+            </div>
+            <div class="form-text">
+              <i class="bi bi-info-circle"></i>
+              Current: <strong>{{ data.phone }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <label for="vehicle_number" class="col-sm-4 col-form-label form-label">
+            <i class="bi bi-truck-front-fill"></i>
+            Vehicle Number
+          </label>
+          <div class="col-sm-8">
+            <div class="input-icon-wrapper">
+              <i class="bi bi-truck input-icon"></i>
+              <input type="text" class="form-control" id="vehicle_number" name="vehicle_number"
+                     value="{{ data.vehicle_number }}" required
+                     pattern="[A-Za-z0-9\s-]+"
+                     title="Enter valid vehicle number"
+                     placeholder="Enter vehicle number">
+            </div>
+            <div class="form-text">
+              <i class="bi bi-info-circle"></i>
+              Current: <strong>{{ data.vehicle_number }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Information (Read-only for context) -->
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="bg-light p-3 rounded-3">
+              <small class="text-muted d-block mb-2">
+                <i class="bi bi-envelope-fill me-1"></i> Email:
+                <strong>{{ data.email|default:"Not provided" }}</strong>
+              </small>
+              <small class="text-muted d-block">
+                <i class="bi bi-geo-alt-fill me-1"></i> Location:
+                <strong>{{ data.location|default:"Not specified" }}</strong>
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="offset-sm-4 col-sm-8">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-check-lg"></i>
+              Update Delivery Agent
+              <i class="bi bi-arrow-repeat"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="text-center mt-3">
+          <a href="/myapp/viewdeliveryagent/" class="text-decoration-none">
+            <i class="bi bi-arrow-left-circle me-1"></i>
+            Back to Delivery Agents List
+          </a>
+        </div>
+
+        <div class="text-center mt-2">
+          <small class="text-muted">
+            <i class="bi bi-shield-check me-1"></i>
+            Changes will be reflected immediately
+          </small>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function validateEditForm() {
+      // Get form values
+      let name = document.getElementById('name').value.trim();
+      let phone = document.getElementById('phone').value;
+      let vehicle = document.getElementById('vehicle_number').value.trim();
+
+      // Name validation
+      let nameRegex = /^[A-Za-z\s]+$/;
+      if (!nameRegex.test(name)) {
+        alert('Name should contain only letters and spaces');
+        document.getElementById('name').focus();
+        return false;
+      }
+
+      if (name.length < 2) {
+        alert('Name must be at least 2 characters long');
+        document.getElementById('name').focus();
+        return false;
+      }
+
+      // Phone validation
+      if (phone.length !== 10) {
+        alert('Phone number must be exactly 10 digits');
+        document.getElementById('phone').focus();
+        return false;
+      }
+
+      if (!/^[0-9]+$/.test(phone)) {
+        alert('Phone number should contain only digits');
+        document.getElementById('phone').focus();
+        return false;
+      }
+
+      // Vehicle number validation
+      let vehicleRegex = /^[A-Za-z0-9\s-]+$/;
+      if (!vehicleRegex.test(vehicle)) {
+        alert('Please enter a valid vehicle number');
+        document.getElementById('vehicle_number').focus();
+        return false;
+      }
+
+      if (vehicle.length < 3) {
+        alert('Vehicle number must be at least 3 characters long');
+        document.getElementById('vehicle_number').focus();
+        return false;
+      }
+
+      // Check if any changes were made
+      let originalName = "{{ data.name }}";
+      let originalPhone = "{{ data.phone }}";
+      let originalVehicle = "{{ data.vehicle_number }}";
+
+      if (name === originalName && phone === originalPhone && vehicle === originalVehicle) {
+        let confirmNoChanges = confirm('No changes were made. Do you still want to update?');
+        if (!confirmNoChanges) {
+          return false;
+        }
+      }
+
+      // Show confirmation dialog with changes
+      let changes = [];
+      if (name !== originalName) changes.push('Name');
+      if (phone !== originalPhone) changes.push('Phone');
+      if (vehicle !== originalVehicle) changes.push('Vehicle Number');
+
+      let changeMessage = changes.length > 0
+        ? `You are about to update: ${changes.join(', ')}.\n\nContinue?`
+        : 'No changes detected. Update anyway?';
+
+      return confirm(changeMessage);
+    }
+
+    // Auto-uppercase for vehicle number
+    document.getElementById('vehicle_number').addEventListener('input', function(e) {
+      this.value = this.value.toUpperCase();
+    });
+
+    // Real-time validation indicators
+    document.getElementById('name').addEventListener('input', function() {
+      let nameRegex = /^[A-Za-z\s]+$/;
+      if (this.value.length >= 2 && nameRegex.test(this.value)) {
+        this.classList.add('field-valid');
+        this.classList.remove('field-invalid');
+      } else {
+        this.classList.remove('field-valid');
+        this.classList.add('field-invalid');
+      }
+    });
+
+    document.getElementById('phone').addEventListener('input', function() {
+      if (this.value.length === 10 && /^[0-9]+$/.test(this.value)) {
+        this.classList.add('field-valid');
+        this.classList.remove('field-invalid');
+      } else {
+        this.classList.remove('field-valid');
+        this.classList.add('field-invalid');
+      }
+    });
+
+    document.getElementById('vehicle_number').addEventListener('input', function() {
+      let vehicleRegex = /^[A-Za-z0-9\s-]+$/;
+      if (this.value.length >= 3 && vehicleRegex.test(this.value)) {
+        this.classList.add('field-valid');
+        this.classList.remove('field-invalid');
+      } else {
+        this.classList.remove('field-valid');
+        this.classList.add('field-invalid');
+      }
+    });
+
+    // Warn before leaving if changes were made
+    let formChanged = false;
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('change', function() {
+        formChanged = true;
+      });
+    });
+
+    window.addEventListener('beforeunload', function(e) {
+      if (formChanged) {
+        e.preventDefault();
+        e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+      }
+    });
+
+    // Format phone number as user types
+    document.getElementById('phone').addEventListener('keypress', function(e) {
+      if (e.key < '0' || e.key > '9') {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
+{% include 'adminfooter.html' %}

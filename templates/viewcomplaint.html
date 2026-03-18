@@ -1,0 +1,212 @@
+{#{% include 'adminheader.html' %}#}
+{#<br><br><br><br>#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>View Store</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">View Store</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>USER</th>#}
+{#          <th>complaint</th>#}
+{#          <th>reply</th>#}
+{#          <th>date</th>#}
+{#            <th>Send Reply</th>#}
+{##}
+{##}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#        <!-- Sample Data Row -->#}
+{#       {% for i in data %}#}
+{#           <tr>#}
+{#           <td>{{ forloop.counter }}</td>#}
+{#           <td>{{ i.CUSTOMER.name }}</td>#}
+{#               <td>{{ i.complaint }}</td>#}
+{#                <td>{{ i.reply }}</td>#}
+{#               <td>{{ i.date }}</td>#}
+{#           <td><a href="/myapp/sendreply_get/{{ i.id }}">send reply</a></td>#}
+{##}
+{##}
+{#           </tr>#}
+{#      {% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{#{% include 'adminfooter.html' %}#}
+{##}
+
+{% include 'adminheader.html' %}
+<br><br>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Complaints</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- DataTables -->
+<link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f4f6f9;
+}
+
+.page-title{
+font-weight:700;
+color:#333;
+}
+
+.table thead{
+background:#0d6efd;
+color:white;
+}
+
+.table-hover tbody tr:hover{
+background:#eef3ff;
+}
+
+.reply-btn{
+font-size:14px;
+padding:6px 14px;
+border-radius:20px;
+}
+
+.card{
+border:none;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.badge-date{
+background:#6c757d;
+font-size:13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<div class="card p-4">
+
+<h3 class="mb-4 page-title">📩 Customer Complaints</h3>
+
+<table id="registrationTable" class="table table-striped table-hover table-bordered">
+
+<thead>
+<tr>
+<th>#</th>
+<th>Customer</th>
+<th>Complaint</th>
+<th>Reply</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for i in data %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>
+<strong>{{ i.CUSTOMER.name }}</strong>
+</td>
+
+<td>
+{{ i.complaint }}
+</td>
+
+<td>
+{% if i.reply %}
+<span class="text-success">{{ i.reply }}</span>
+{% else %}
+<span class="text-danger">Pending</span>
+{% endif %}
+</td>
+
+<td>
+<span class="badge badge-date">{{ i.date }}</span>
+</td>
+
+<td>
+
+<a href="/myapp/sendreply_get/{{ i.id }}"
+class="btn btn-primary btn-sm reply-btn">
+
+Reply
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- Scripts -->
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+
+$(document).ready(function () {
+
+$('#registrationTable').DataTable({
+responsive:true
+});
+
+});
+
+</script>
+
+</body>
+</html>
+
+{% include 'adminfooter.html' %}

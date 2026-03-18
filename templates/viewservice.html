@@ -1,0 +1,1058 @@
+{#{% include 'adminheader.html' %}#}
+{#<br><br><br><br>#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>View Store</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">View Services</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>Service Name</th>#}
+{#          <th>Description</th>#}
+{#            <th>Price</th>#}
+{#            <th>Action</th>#}
+{##}
+{##}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#        <!-- Sample Data Row -->#}
+{#       {% for i in data %}#}
+{#           <tr>#}
+{#           <td>{{ forloop.counter }}</td>#}
+{#           <td>{{ i.service_name }}</td>#}
+{#               <td>{{ i.description }}</td>#}
+{#                      <td>{{ i.price }}</td>#}
+{#       <td><a href="/myapp/editservice_get/{{ i.id }}">Edit</a>#}
+{#           <a href="/myapp/deleteservices/{{ i.id }}">Delete</a></td>#}
+{##}
+{##}
+{##}
+{#           </tr>#}
+{#      {% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{#{% include 'adminfooter.html' %}#}
+
+{% include 'adminheader.html' %}
+<br><br><br><br>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Services - Admin Panel</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- DataTables CSS -->
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- SweetAlert2 for beautiful alerts -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .content-card {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      box-shadow: 0 30px 60px rgba(106, 17, 203, 0.3);
+      padding: 30px;
+      animation: fadeInUp 0.6s ease-out;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      color: #2d3436;
+      font-weight: 700;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid;
+      border-image: linear-gradient(90deg, #6a11cb, #2575fc) 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+    }
+
+    h2 i {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 36px;
+    }
+
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 120px;
+      height: 3px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      border-radius: 3px;
+    }
+
+    /* Stats Cards */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #f0f2ff 0%, #e6e9ff 100%);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-left: 5px solid;
+      transition: all 0.3s ease;
+      animation: slideIn 0.6s ease-out;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(106, 17, 203, 0.2);
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+    }
+
+    .stat-info h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      color: #2d3436;
+    }
+
+    .stat-info p {
+      margin: 0;
+      color: #6c757d;
+      font-size: 14px;
+    }
+
+    /* Quick Actions Bar */
+    .quick-actions {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .add-service-btn {
+      background: linear-gradient(135deg, #28a745, #20c997);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .add-service-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+      color: white;
+    }
+
+    .price-summary {
+      background: #f8f9fa;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+    }
+
+    .price-summary span {
+      color: #6a11cb;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    /* Search and Filter */
+    .search-filter-bar {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+      min-width: 250px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6a11cb;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .search-box input:focus {
+      border-color: #6a11cb;
+      box-shadow: 0 0 0 4px rgba(106, 17, 203, 0.1);
+      outline: none;
+    }
+
+    .price-range {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-range input {
+      width: 100px;
+      padding: 10px;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+    }
+
+    .price-range input:focus {
+      border-color: #6a11cb;
+      outline: none;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+    }
+
+    /* Table Styling */
+    .table {
+      margin-top: 20px;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      width: 100%;
+    }
+
+    .table thead th {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 15px;
+      border: none;
+      white-space: nowrap;
+    }
+
+    .table thead th:first-child {
+      border-radius: 15px 0 0 15px;
+    }
+
+    .table thead th:last-child {
+      border-radius: 0 15px 15px 0;
+    }
+
+    .table tbody tr {
+      background: white;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(106, 17, 203, 0.05);
+    }
+
+    .table tbody tr:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(106, 17, 203, 0.15);
+    }
+
+    .table tbody td {
+      padding: 15px;
+      vertical-align: middle;
+      border: none;
+      font-size: 14px;
+      color: #4a5568;
+    }
+
+    .table tbody td:first-child {
+      border-radius: 15px 0 0 15px;
+      font-weight: 600;
+      color: #6a11cb;
+    }
+
+    .table tbody td:last-child {
+      border-radius: 0 15px 15px 0;
+    }
+
+    /* Service Info */
+    .service-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .service-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .service-details {
+      line-height: 1.3;
+    }
+
+    .service-name {
+      font-weight: 600;
+      color: #2d3436;
+      font-size: 15px;
+    }
+
+    .service-id {
+      font-size: 11px;
+      color: #6c757d;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .service-id i {
+      color: #6a11cb;
+      font-size: 10px;
+    }
+
+    /* Description Card */
+    .description-card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 12px 15px;
+      max-width: 300px;
+      position: relative;
+      border-left: 3px solid #6a11cb;
+    }
+
+    .description-card i {
+      color: #6a11cb;
+      opacity: 0.5;
+      margin-right: 5px;
+    }
+
+    .description-text {
+      font-size: 13px;
+      color: #2d3436;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .description-expand {
+      color: #6a11cb;
+      font-size: 11px;
+      cursor: pointer;
+      margin-top: 5px;
+      display: inline-block;
+    }
+
+    /* Price Badge */
+    .price-badge {
+      background: linear-gradient(135deg, #6a11cb15, #2575fc15);
+      padding: 8px 15px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #6a11cb30;
+    }
+
+    .price-badge i {
+      color: #6a11cb;
+    }
+
+    .price-amount {
+      font-weight: 700;
+      color: #2d3436;
+      font-size: 16px;
+    }
+
+    .price-currency {
+      color: #6a11cb;
+      font-weight: 600;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+    }
+
+    .btn-edit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+      color: white;
+    }
+
+    .btn-delete {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(250, 112, 154, 0.3);
+    }
+
+    .btn-delete:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(250, 112, 154, 0.4);
+      color: white;
+    }
+
+    .btn-view {
+      background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+    }
+
+    .btn-view:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(108, 117, 125, 0.4);
+      color: white;
+    }
+
+    /* DataTables Customization */
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter {
+      margin-bottom: 20px;
+    }
+
+    .dataTables_wrapper .dataTables_length select,
+    .dataTables_wrapper .dataTables_filter input {
+      border: 2px solid #6a11cb;
+      border-radius: 10px;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+    }
+
+    .dataTables_wrapper .dataTables_length select:focus,
+    .dataTables_wrapper .dataTables_filter input:focus {
+      border-color: #2575fc;
+      box-shadow: 0 0 0 4px rgba(106, 17, 203, 0.1);
+      outline: none;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+      border-radius: 10px;
+      padding: 8px 15px;
+      margin: 0 3px;
+      transition: all 0.3s ease;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+      background: linear-gradient(135deg, #6a11cb, #2575fc) !important;
+      color: white !important;
+      border: none;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+      background: linear-gradient(135deg, #2575fc, #6a11cb) !important;
+      color: white !important;
+      border: none;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px auto;
+      }
+
+      .content-card {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      h2 i {
+        font-size: 28px;
+      }
+
+      .stats-container {
+        grid-template-columns: 1fr;
+      }
+
+      .table thead th {
+        font-size: 11px;
+        padding: 10px;
+      }
+
+      .table tbody td {
+        font-size: 12px;
+        padding: 10px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .action-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .service-info {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .search-filter-bar {
+        flex-direction: column;
+      }
+
+      .price-range {
+        flex-wrap: wrap;
+      }
+    }
+
+    /* Export buttons */
+    .export-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .export-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .export-btn i {
+      margin-right: 5px;
+    }
+
+    .btn-excel {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-pdf {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-print {
+      background: #6c757d;
+      color: white;
+    }
+
+    .export-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="content-card">
+      <h2>
+        <i class="fas fa-cogs"></i>
+        Service Management
+      </h2>
+
+      <!-- Statistics Cards -->
+      <div class="stats-container">
+        <div class="stat-card" style="border-left-color: #6a11cb;">
+          <div class="stat-icon">
+            <i class="fas fa-cog"></i>
+          </div>
+          <div class="stat-info">
+            <h3>{{ data|length }}</h3>
+            <p>Total Services</p>
+          </div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: #28a745;">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #28a745, #98d8a8);">
+            <i class="fas fa-tags"></i>
+          </div>
+          <div class="stat-info">
+            {% with categories=data|dictsort:"service_name"|length %}
+            <h3>{{ categories }}</h3>
+            {% endwith %}
+            <p>Categories</p>
+          </div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: #ffc107;">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #ffc107, #ffdb58);">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="stat-info">
+            {% with total_price=0 %}
+              {% for item in data %}
+                {% with total_price=total_price|add:item.price %}{% endwith %}
+              {% endfor %}
+            {% endwith %}
+            <h3>₹{{ total_price|default:"0" }}</h3>
+            <p>Total Value</p>
+          </div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: #17a2b8;">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #17a2b8, #6cb2eb);">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="stat-info">
+            <h3>{{ data|dictsort:"price"|first|default:"0" }}</h3>
+            <p>Avg. Price</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions Bar -->
+      <div class="quick-actions">
+        <a href="/myapp/addservice_get/" class="add-service-btn">
+          <i class="fas fa-plus-circle"></i>
+          Add New Service
+        </a>
+        <div class="price-summary">
+          <i class="fas fa-coins me-2 text-warning"></i>
+          Price Range:
+          <span>₹{{ min_price|default:"0" }}</span> -
+          <span>₹{{ max_price|default:"0" }}</span>
+        </div>
+      </div>
+
+      <!-- Search and Filter Bar -->
+      <div class="search-filter-bar">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="customSearch" placeholder="Search by service name or description...">
+        </div>
+        <div class="price-range">
+          <input type="number" id="minPrice" placeholder="Min ₹" min="0">
+          <span>to</span>
+          <input type="number" id="maxPrice" placeholder="Max ₹" min="0">
+          <button class="filter-btn" onclick="applyPriceFilter()">
+            <i class="fas fa-filter"></i> Apply
+          </button>
+        </div>
+      </div>
+
+      <table id="serviceTable" class="table table-striped">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><i class="fas fa-cog me-1"></i> Service Name</th>
+            <th><i class="fas fa-align-left me-1"></i> Description</th>
+            <th><i class="fas fa-tag me-1"></i> Price</th>
+            <th><i class="fas fa-cog me-1"></i> Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td>
+              <span class="fw-bold">{{ forloop.counter }}</span>
+            </td>
+
+            <td>
+              <div class="service-info">
+                <div class="service-icon">
+                  <i class="fas fa-cog"></i>
+                </div>
+                <div class="service-details">
+                  <div class="service-name">{{ i.service_name }}</div>
+                  <div class="service-id">
+                    <i class="fas fa-hashtag"></i>
+                    ID: SRV{{ i.id|stringformat:"03d" }}
+                  </div>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <div class="description-card">
+                <i class="fas fa-quote-left"></i>
+                <div class="description-text" id="desc-{{ i.id }}">
+                  {{ i.description|truncatechars:60 }}
+                </div>
+                {% if i.description|length > 60 %}
+                  <span class="description-expand" onclick="expandDescription('{{ i.id }}')">
+                    <i class="fas fa-chevron-down"></i> Read more
+                  </span>
+                {% endif %}
+              </div>
+            </td>
+
+            <td>
+              <div class="price-badge">
+                <i class="fas fa-rupee-sign"></i>
+                <span class="price-currency">₹</span>
+                <span class="price-amount">{{ i.price }}</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+                <a href="/myapp/editservice_get/{{ i.id }}" class="action-btn btn-edit" onclick="return confirmEdit()">
+                  <i class="fas fa-edit"></i> Edit
+                </a>
+                <a href="#" onclick="confirmDelete('{{ i.id }}', '{{ i.service_name }}')" class="action-btn btn-delete">
+                  <i class="fas fa-trash-alt"></i> Delete
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- Export Options -->
+      <div class="export-buttons">
+        <button class="export-btn btn-excel" onclick="exportToExcel()">
+          <i class="fas fa-file-excel"></i> Export to Excel
+        </button>
+        <button class="export-btn btn-pdf" onclick="exportToPDF()">
+          <i class="fas fa-file-pdf"></i> Export Catalog
+        </button>
+        <button class="export-btn btn-print" onclick="printTable()">
+          <i class="fas fa-print"></i> Print
+        </button>
+      </div>
+
+      <!-- Summary -->
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <div>
+          <small class="text-muted">
+            <i class="fas fa-info-circle me-1"></i>
+            Showing {{ data|length }} service{{ data|length|pluralize }}
+          </small>
+        </div>
+        <div>
+          <small class="text-muted">
+            <i class="fas fa-clock me-1"></i>
+            Last updated: {% now "d M Y H:i" %}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    var table;
+    var fullDescriptions = {};
+
+    $(document).ready(function () {
+      // Store full descriptions
+      {% for i in data %}
+        fullDescriptions['{{ i.id }}'] = '{{ i.description|escapejs }}';
+      {% endfor %}
+
+      // Initialize DataTable
+      table = $('#serviceTable').DataTable({
+        pageLength: 10,
+        lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],
+        order: [[0, 'asc']],
+        language: {
+          search: "<i class='fas fa-search'></i> Search:",
+          lengthMenu: "Show _MENU_ entries",
+          info: "Showing _START_ to _END_ of _TOTAL_ services",
+          paginate: {
+            first: "<i class='fas fa-angle-double-left'></i>",
+            previous: "<i class='fas fa-angle-left'></i>",
+            next: "<i class='fas fa-angle-right'></i>",
+            last: "<i class='fas fa-angle-double-right'></i>"
+          }
+        }
+      });
+
+      // Custom search
+      $('#customSearch').on('keyup', function() {
+        table.search(this.value).draw();
+      });
+    });
+
+    // Expand description
+    function expandDescription(id) {
+      let descElement = document.getElementById('desc-' + id);
+      let fullDesc = fullDescriptions[id];
+      descElement.textContent = fullDesc;
+      event.target.style.display = 'none';
+    }
+
+    // Apply price filter
+    function applyPriceFilter() {
+      let minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+      let maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+
+      $.fn.dataTable.ext.search.push(
+        function(settings, data, dataIndex) {
+          let price = parseFloat(data[3].replace('₹', '').replace(',', ''));
+          if ((minPrice === 0 && maxPrice === Infinity) ||
+              (minPrice <= price && price <= maxPrice)) {
+            return true;
+          }
+          return false;
+        }
+      );
+      table.draw();
+      $.fn.dataTable.ext.search.pop();
+    }
+
+    // Confirm delete with SweetAlert
+    function confirmDelete(id, serviceName) {
+      Swal.fire({
+        title: 'Delete Service?',
+        html: `Are you sure you want to delete <strong>${serviceName}</strong>?`,
+        text: 'This action cannot be undone!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#fa709a',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Yes, Delete',
+        cancelButtonText: 'Cancel'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = '/myapp/deleteservices/' + id;
+        }
+      });
+      return false;
+    }
+
+    // Confirm edit
+    function confirmEdit() {
+      return true; // Allow edit without confirmation
+    }
+
+    // Export to Excel
+    function exportToExcel() {
+      let csv = [];
+      let rows = document.querySelectorAll('#serviceTable tbody tr');
+
+      // Headers
+      let headers = ['#', 'Service Name', 'Description', 'Price (₹)'];
+      csv.push(headers.join(','));
+
+      // Data
+      rows.forEach(row => {
+        let rowData = [];
+        row.querySelectorAll('td').forEach((cell, index) => {
+          if (index < 4) { // First 4 columns
+            let text = cell.innerText.replace(/,/g, ';').replace(/\n/g, ' ');
+            rowData.push(text);
+          }
+        });
+        csv.push(rowData.join(','));
+      });
+
+      // Download CSV
+      let blob = new Blob([csv.join('\n')], { type: 'text/csv' });
+      let url = window.URL.createObjectURL(blob);
+      let a = document.createElement('a');
+      a.href = url;
+      a.download = 'services_catalog.csv';
+      a.click();
+    }
+
+    // Export to PDF (placeholder)
+    function exportToPDF() {
+      Swal.fire({
+        icon: 'info',
+        title: 'Export Catalog',
+        text: 'PDF export functionality will be implemented here',
+        timer: 2000,
+        showConfirmButton: false
+      });
+    }
+
+    // Print table
+    function printTable() {
+      window.print();
+    }
+
+    // Show success message if exists
+    {% if messages %}
+      {% for message in messages %}
+        Swal.fire({
+          icon: '{{ message.tags }}',
+          title: '{{ message.tags|title }}',
+          text: '{{ message }}',
+          timer: 3000,
+          showConfirmButton: false
+        });
+      {% endfor %}
+    {% endif %}
+  </script>
+
+  <!-- Print styles -->
+  <style media="print">
+    body {
+      background: white;
+    }
+    .container {
+      max-width: 100%;
+      margin: 0;
+      padding: 10px;
+    }
+    .content-card {
+      box-shadow: none;
+      padding: 10px;
+    }
+    .stats-container, .quick-actions, .search-filter-bar, .dataTables_filter,
+    .dataTables_length, .dataTables_paginate, .export-buttons, .action-buttons,
+    .description-expand {
+      display: none !important;
+    }
+    .table thead th {
+      background: #f0f0f0 !important;
+      color: black !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .price-badge {
+      border: 1px solid #000 !important;
+      background: none !important;
+    }
+  </style>
+</body>
+</html>
+{% include 'adminfooter.html' %}

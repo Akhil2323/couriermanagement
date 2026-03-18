@@ -1,0 +1,870 @@
+{#{% include 'adminheader.html' %}#}
+{#<br><br><br><br>#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>View Store</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">View Services</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>CUSTOMER</th>#}
+{#          <th>SERVICE</th>#}
+{#            <th>sender_address</th>#}
+{#            <th>receiver_name</th>#}
+{#            <th>receiver_phone</th>#}
+{#            <th>receiver_address</th>#}
+{#            <th>package_weight</th>#}
+{#            <th>booking_date</th>#}
+{#            <th>Status</th>#}
+{#            <th>Action</th>#}
+{##}
+{##}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#        <!-- Sample Data Row -->#}
+{#       {% for i in data %}#}
+{#           <tr>#}
+{#           <td>{{ forloop.counter }}</td>#}
+{#               <td>{{ i.CUSTOMER.name }}</td>#}
+{#           <td>{{ i.SERVICE.service_name }}</td>#}
+{#               <td>{{ i.sender_address }}</td>#}
+{#                      <td>{{ i.receiver_name }}</td>#}
+{#               <td>{{ i.receiver_phone }}</td>#}
+{#               <td>{{ i.receiver_address }}</td>#}
+{#               <td>{{ i.package_weight }}</td>#}
+{#               <td>{{ i.booking_date }}</td>#}
+{#               <th>{{ i.status }}</th>#}
+{#       <td><a href="/myapp/acceptbooking/{{ i.id }}">Accept</a>#}
+{#           <a href="/myapp/rejectbooking/{{ i.id }}">Rejecet</a></td>#}
+{##}
+{##}
+{##}
+{#           </tr>#}
+{#      {% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{#{% include 'adminfooter.html' %}#}
+
+{% include 'adminheader.html' %}
+<br><br><br><br>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Dashboard - Admin</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000000;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated background with black theme */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 40% 40%, #1a1a1a 0%, #000000 50%);
+      animation: rotate 30s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Main container */
+    .dashboard-container {
+      padding: 0 35px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* Header section */
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .title-section h1 {
+      color: #ffffff;
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin: 0;
+      line-height: 1.2;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .title-section .subtitle {
+      color: #cccccc;
+      font-size: 1rem;
+      font-weight: 400;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-section .subtitle i {
+      color: #FFD700;
+    }
+
+    /* Stats cards */
+    .stats-grid {
+      display: flex;
+      gap: 20px;
+    }
+
+    .stat-card-modern {
+      background: rgba(20, 20, 20, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 24px;
+      padding: 20px 30px;
+      min-width: 160px;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card-modern:hover {
+      transform: translateY(-5px);
+      border-color: #FFD700;
+      box-shadow: 0 10px 30px -10px rgba(255, 215, 0, 0.3);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .stat-icon i {
+      font-size: 24px;
+      color: #000000;
+    }
+
+    .stat-value {
+      color: #FFD700;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: #cccccc;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Scroll container */
+    .table-wrapper {
+      background: rgba(10, 10, 10, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 32px;
+      padding: 25px;
+      margin: 30px 0;
+      box-shadow: 0 20px 40px -15px rgba(255, 215, 0, 0.1);
+    }
+
+    .scroll-area {
+      max-height: 550px;
+      overflow-y: auto;
+      overflow-x: auto;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    /* Custom scrollbar */
+    .scroll-area::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    .scroll-area::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      border-radius: 10px;
+    }
+
+    .scroll-area::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #FFA500, #FFD700);
+    }
+
+    /* Modern table */
+    .modern-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 1400px;
+    }
+
+    .modern-table thead th {
+      background: #1a1a1a;
+      color: #FFD700;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 20px 16px;
+      border: none;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 2px solid #FFD700;
+    }
+
+    .modern-table thead th:first-child {
+      border-top-left-radius: 16px;
+    }
+
+    .modern-table thead th:last-child {
+      border-top-right-radius: 16px;
+    }
+
+    .modern-table tbody tr {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .modern-table tbody tr:hover {
+      background: rgba(255, 215, 0, 0.1);
+    }
+
+    .modern-table tbody td {
+      padding: 18px 16px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    /* Customer cell */
+    .customer-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .customer-avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #000000;
+      font-size: 1.1rem;
+    }
+
+    .customer-info h4 {
+      color: #FFD700;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 4px 0;
+    }
+
+    .customer-info span {
+      color: #cccccc;
+      font-size: 0.8rem;
+    }
+
+    /* Service badge */
+    .service-badge {
+      background: rgba(255, 215, 0, 0.15);
+      color: #FFD700;
+      padding: 8px 12px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .service-badge i {
+      font-size: 0.9rem;
+      color: #FFD700;
+    }
+
+    /* Address cell */
+    .address-cell {
+      max-width: 200px;
+    }
+
+    .address-text {
+      color: #ffffff;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .address-text i {
+      color: #FFD700;
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+
+    /* Receiver info */
+    .receiver-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .receiver-name {
+      color: #FFD700;
+      font-weight: 500;
+    }
+
+    .receiver-phone {
+      color: #cccccc;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .receiver-phone:hover {
+      color: #FFD700;
+    }
+
+    /* Weight badge */
+    .weight-badge {
+      background: rgba(255, 255, 255, 0.05);
+      color: #FFD700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .weight-badge i {
+      color: #FFD700;
+    }
+
+    /* Date cell */
+    .date-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .date-day {
+      color: #FFD700;
+      font-weight: 500;
+    }
+
+    .date-full {
+      color: #cccccc;
+      font-size: 0.85rem;
+    }
+
+    /* Status badges */
+    .status-badge-modern {
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .status-pending {
+      background: rgba(255, 193, 7, 0.15);
+      color: #ffc107;
+      border: 1px solid #ffc107;
+    }
+
+    .status-accepted {
+      background: rgba(40, 167, 69, 0.15);
+      color: #28a745;
+      border: 1px solid #28a745;
+    }
+
+    .status-rejected {
+      background: rgba(220, 53, 69, 0.15);
+      color: #dc3545;
+      border: 1px solid #dc3545;
+    }
+
+    /* Action buttons */
+    .action-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-modern {
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-accept {
+      background: rgba(40, 167, 69, 0.15);
+      color: #28a745;
+      border: 1px solid #28a745;
+    }
+
+    .btn-accept:hover {
+      background: #28a745;
+      color: #000000;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+
+    .btn-reject {
+      background: rgba(220, 53, 69, 0.15);
+      color: #dc3545;
+      border: 1px solid #dc3545;
+    }
+
+    .btn-reject:hover {
+      background: #dc3545;
+      color: #000000;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+    }
+
+    /* Scroll indicators */
+    .scroll-guide {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 25px 0;
+    }
+
+    .guide-item {
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 50px;
+      padding: 12px 30px;
+      color: #ffffff;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guide-item i {
+      color: #FFD700;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .empty-icon {
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 215, 0, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      border: 2px dashed rgba(255, 215, 0, 0.3);
+    }
+
+    .empty-icon i {
+      font-size: 40px;
+      color: #FFD700;
+    }
+
+    .empty-state h3 {
+      color: #ffffff;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: #cccccc;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    .dashboard-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      padding: 20px 0;
+    }
+
+    .total-bookings {
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      color: #000000;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 20px -5px rgba(255, 215, 0, 0.3);
+    }
+
+    .last-updated {
+      color: #cccccc;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .last-updated i {
+      color: #FFD700;
+    }
+
+    /* Serial number */
+    .serial-number {
+      color: #FFD700;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .dashboard-container {
+        padding: 0 15px;
+      }
+
+      .title-section h1 {
+        font-size: 2rem;
+      }
+
+      .stats-grid {
+        flex-wrap: wrap;
+      }
+
+      .stat-card-modern {
+        min-width: 140px;
+        padding: 15px 20px;
+      }
+
+      .scroll-guide {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .guide-item {
+        justify-content: center;
+      }
+
+      .dashboard-footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+    }
+
+    /* Table header icons */
+    .modern-table thead th i {
+      color: #FFD700;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container mt-5">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+      <div class="title-section">
+        <h1>⚡ Booking Dashboard</h1>
+        <div class="subtitle">
+          <i class="fas fa-bolt"></i>
+          <span>Real-time booking management system</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card-modern">
+          <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-value">
+            {% with pending_count=0 %}
+              {% for i in data %}{% if i.status == 'pending' %}{% with pending_count=pending_count|add:1 %}{% endwith %}{% endif %}{% endfor %}
+              {{ pending_count }}
+            {% endwith %}
+          </div>
+          <div class="stat-label">Pending</div>
+        </div>
+
+        <div class="stat-card-modern">
+          <div class="stat-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-value">
+            {% with accept_count=0 %}
+              {% for i in data %}{% if i.status == 'accept' %}{% with accept_count=accept_count|add:1 %}{% endwith %}{% endif %}{% endfor %}
+              {{ accept_count }}
+            {% endwith %}
+          </div>
+          <div class="stat-label">Accepted</div>
+        </div>
+
+        <div class="stat-card-modern">
+          <div class="stat-icon">
+            <i class="fas fa-times-circle"></i>
+          </div>
+          <div class="stat-value">
+            {% with reject_count=0 %}
+              {% for i in data %}{% if i.status == 'reject' %}{% with reject_count=reject_count|add:1 %}{% endwith %}{% endif %}{% endfor %}
+              {{ reject_count }}
+            {% endwith %}
+          </div>
+          <div class="stat-label">Rejected</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll guide -->
+    <div class="scroll-guide">
+      <div class="guide-item">
+        <i class="fas fa-arrow-down"></i>
+        <span>Scroll vertically for more bookings</span>
+        <i class="fas fa-arrow-down"></i>
+      </div>
+      <div class="guide-item">
+        <i class="fas fa-arrow-right"></i>
+        <span>Scroll horizontally for all details</span>
+        <i class="fas fa-arrow-left"></i>
+      </div>
+    </div>
+
+    <!-- Main table wrapper -->
+    <div class="table-wrapper">
+      <div class="scroll-area">
+        <table class="modern-table">
+          <thead>
+            <tr>
+              <th><i class="fas fa-hashtag"></i> #</th>
+              <th><i class="fas fa-user"></i> Customer</th>
+              <th><i class="fas fa-cog"></i> Service</th>
+              <th><i class="fas fa-map-marker-alt"></i> Sender Address</th>
+              <th><i class="fas fa-user-tie"></i> Receiver</th>
+              <th><i class="fas fa-phone"></i> Phone</th>
+              <th><i class="fas fa-map-pin"></i> Receiver Address</th>
+              <th><i class="fas fa-weight"></i> Weight</th>
+              <th><i class="fas fa-calendar"></i> Booking Date</th>
+              <th><i class="fas fa-info-circle"></i> Status</th>
+              <th><i class="fas fa-tasks"></i> Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td>
+                <span class="serial-number">#{{ forloop.counter|stringformat:"03d" }}</span>
+              </td>
+
+              <td>
+                <div class="customer-cell">
+                  <div class="customer-avatar">
+                    {{ i.CUSTOMER.name|first|upper }}
+                  </div>
+                  <div class="customer-info">
+                    <h4>{{ i.CUSTOMER.name }}</h4>
+                    <span>ID: CUST{{ forloop.counter|stringformat:"04d" }}</span>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <div class="service-badge">
+                  <i class="fas fa-box"></i>
+                  {{ i.SERVICE.service_name }}
+                </div>
+              </td>
+
+              <td>
+                <div class="address-cell">
+                  <div class="address-text">
+                    <i class="fas fa-location-dot"></i>
+                    <span>{{ i.sender_address|truncatechars:30 }}</span>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <span class="receiver-name">{{ i.receiver_name }}</span>
+              </td>
+
+              <td>
+                <a href="tel:{{ i.receiver_phone }}" class="receiver-phone">
+                  <i class="fas fa-phone"></i>
+                  {{ i.receiver_phone }}
+                </a>
+              </td>
+
+              <td>
+                <div class="address-cell">
+                  <div class="address-text">
+                    <i class="fas fa-map-pin"></i>
+                    <span>{{ i.receiver_address|truncatechars:30 }}</span>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <div class="weight-badge">
+                  <i class="fas fa-weight-scale"></i>
+                  {{ i.package_weight }} kg
+                </div>
+              </td>
+
+              <td>
+                <div class="date-cell">
+                  <span class="date-day">{{ i.booking_date|date:"d M Y" }}</span>
+                  <span class="date-full">{{ i.booking_date|date:"l, jS F" }}</span>
+                </div>
+              </td>
+
+              <td>
+                {% if i.status == 'pending' %}
+                  <span class="status-badge-modern status-pending">
+                    <i class="fas fa-clock"></i> Pending
+                  </span>
+                {% elif i.status == 'accept' %}
+                  <span class="status-badge-modern status-accepted">
+                    <i class="fas fa-check-circle"></i> Accepted
+                  </span>
+                {% elif i.status == 'reject' %}
+                  <span class="status-badge-modern status-rejected">
+                    <i class="fas fa-times-circle"></i> Rejected
+                  </span>
+                {% else %}
+                  <span class="status-badge-modern">{{ i.status }}</span>
+                {% endif %}
+              </td>
+
+              <td>
+                <div class="action-group">
+                  <a href="/myapp/acceptbooking/{{ i.id }}" class="btn-modern btn-accept">
+                    <i class="fas fa-check"></i>
+                    Accept
+                  </a>
+                  <a href="/myapp/rejectbooking/{{ i.id }}" class="btn-modern btn-reject">
+                    <i class="fas fa-times"></i>
+                    Reject
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="11">
+                <div class="empty-state">
+                  <div class="empty-icon">
+                    <i class="fas fa-inbox"></i>
+                  </div>
+                  <h3>No bookings found</h3>
+                  <p>New bookings will appear here when customers place orders</p>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="dashboard-footer">
+      <div class="total-bookings">
+        <i class="fas fa-clipboard-list"></i>
+        Total Bookings: {{ data|length }}
+      </div>
+
+      <div class="last-updated">
+        <i class="fas fa-sync-alt"></i>
+        <span>Last updated: {% now "jS F Y" %}</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+{% include 'adminfooter.html' %}
